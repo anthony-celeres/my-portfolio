@@ -46,19 +46,22 @@ export function AboutApp() {
               </div>
             </div>
             <p>
-              I&apos;m a Frontend &amp; Full-Stack Developer focused on building fast, tactile web
-              products that feel as good to use as they are reliable under the hood.
+              I&apos;m an Open Source Developer on PyPI, AI4Gov Student Intern alumni, and Student
+              Assistant at MMH Visayas State University. I build practical software across
+              Python systems tooling, AI-Augmented Development with RAG, and full-stack web
+              applications.
             </p>
             <p>
-              My sweet spot sits at the intersection of crisp UI craft, design systems, and
-              dependable backend architecture—from React 19 interfaces and interactive canvases to
-              TypeScript APIs and PostgreSQL data models.
+              My ongoing work includes <strong>auto-fio</strong> and <strong>cfm64</strong> on
+              PyPI, <strong>CLARA</strong> (a RAG chatbot for civil registry documents), and{' '}
+              <strong>mahogany-syc</strong> (a dormitory management portal with a complex
+              occupant retention Evaluation System).
             </p>
             <div className="detail-card" style={{ marginTop: 14 }}>
               <div className="detail-label">Currently</div>
               <p>
-                Open to senior frontend / full-stack roles and select product engineering
-                collaborations.
+                Maintaining PyPI libraries (auto-fio &amp; cfm64) and building mahogany-syc for
+                MMH at Visayas State University.
               </p>
             </div>
             <p className="desktop-only" style={{ fontSize: 12, marginTop: 16 }}>

@@ -46,9 +46,10 @@ export function ResumeApp({ avatarSrc }: ResumeAppProps) {
 
           <h3>Summary</h3>
           <p style={{ fontSize: 12.5, lineHeight: 1.55, margin: 0, color: '#3a3a3c' }}>
-            Product-minded engineer specializing in React 19, TypeScript, design systems, and
-            resilient full-stack services. Focused on pairing clean visual craft with measurable
-            performance and reliability.
+            Full-Stack &amp; Open Source Developer focused on Python libraries (PyPI), AI-Augmented
+            Development with RAG systems, and institutional web applications. Builder of{' '}
+            <strong>mahogany-syc</strong>, <strong>CLARA</strong>, <strong>auto-fio</strong>, and{' '}
+            <strong>cfm64</strong>.
           </p>
 
           <h3>Experience</h3>

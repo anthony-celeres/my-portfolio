@@ -1,7 +1,7 @@
 export type AppId = 'finder' | 'photos' | 'about' | 'terminal' | 'resume' | 'mail';
 export type AppearanceMode = 'light' | 'dark';
 export type WallpaperId = 'sequoia' | 'sonoma' | 'ventura' | 'midnight';
-export type ProjectCategory = 'Full-Stack' | 'Frontend' | 'Creative';
+export type ProjectCategory = 'Full-Stack' | 'AI / RAG' | 'Open Source';
 
 export interface WallpaperOption {
   id: WallpaperId;
@@ -68,13 +68,13 @@ export interface AchievementItem {
   details: string;
 }
 
-export const CONTACT_EMAIL = 'anthony@celeres.dev';
+export const CONTACT_EMAIL = '23-1-02249@vsu.edu.ph';
 
 export const PROFILE = {
   name: 'Anthony Celeres',
   initials: 'AC',
-  role: 'Full-Stack Developer',
-  location: 'San Francisco, CA',
+  role: 'Full-Stack & Open Source Developer',
+  location: 'Visayas State University, PH',
   avatarUrl: '/avatar.jpg',
 };
 
@@ -103,219 +103,203 @@ export const WALLPAPERS: WallpaperOption[] = [
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: 'aether-trace',
-    title: 'Aether Trace',
-    subtitle: 'Distributed Observability Workspace',
+    id: 'mahogany-syc',
+    title: 'mahogany-syc',
+    subtitle: 'MMH Dormitory Management Portal',
     category: 'Full-Stack',
     year: '2026',
     tagColor: '#FF453A',
-    iconKey: 'activity',
+    iconKey: 'layers',
     iconGradient: 'linear-gradient(180deg, #FF6961 0%, #D93025 100%)',
     summary:
-      'Turns millions of live OpenTelemetry spans into a calm, navigable waterfall timeline with sub-200ms filtering.',
-    stack: ['React 19', 'TypeScript', 'Go', 'ClickHouse', 'WebSockets'],
+      'Ongoing dormitory portal for MMH at Visayas State University designed to streamline daily living with a complex occupant retention Evaluation System, payments, attendance, and violation tracking.',
+    stack: ['Full-Stack Web', 'Evaluation Engine', 'Payments', 'Attendance', 'Violations'],
     metrics: [
-      { label: 'p95 Latency', value: '180 ms' },
-      { label: 'Spans / Day', value: '42M+' },
-      { label: 'MTTR Drop', value: '38%' },
+      { label: 'Status', value: 'Ongoing' },
+      { label: 'Org', value: 'MMH · VSU' },
+      { label: 'Core Modules', value: '4+' },
     ],
     challenge:
-      'On-call engineers struggled with sluggish flamegraphs that froze browsers whenever traces crossed 5,000 microservice spans.',
+      'Managing dormitory operations—especially tracking occupant retention evaluations, payments, daily attendance, and violations—is tedious and error-prone when handled manually.',
     solution:
-      'Engineered a virtualized Canvas 2D waterfall backed by incremental ClickHouse rollups and a snappy keyboard workflow.',
+      'Developing a unified web portal with a structured multi-criteria Evaluation System for occupant retention alongside integrated payment, attendance, and violation workflows.',
     architecture: {
       frontend:
-        'Virtualized canvas timeline overlayed on accessible DOM rows, React 19 concurrent transitions, and Zustand state slices.',
+        'Responsive portal interface built for dormitory residents and administrators to handle evaluations, records, and daily workflows efficiently.',
       api:
-        'Go gRPC/HTTP ingestion gateway with backpressure batching and multiplexed WebSocket anomaly streams.',
+        'Modular business logic powering the occupant retention Evaluation System, payment tracking, attendance logs, and violation records.',
       infra:
-        'ClickHouse materialized views partitioned by service and hour, Redis pub/sub fan-out, and blue/green deploys.',
+        'Centralized data model designed for reliable academic-term tracking and streamlined reporting for MMH at Visayas State University.',
     },
-    liveUrl: 'https://example.com/aether-trace',
-    repoUrl: 'https://github.com/example/aether-trace',
+    liveUrl: 'https://github.com/anthony-celeres',
+    repoUrl: 'https://github.com/anthony-celeres',
   },
   {
-    id: 'verve-studio',
-    title: 'Verve Studio',
-    subtitle: 'Multi-Brand Design Token Engine',
-    category: 'Frontend',
-    year: '2025',
+    id: 'clara',
+    title: 'CLARA',
+    subtitle: 'Civil Legal And Registry Assistant',
+    category: 'AI / RAG',
+    year: '2026',
     tagColor: '#30D158',
     iconKey: 'palette',
     iconGradient: 'linear-gradient(180deg, #4CD964 0%, #1E8E3E 100%)',
     summary:
-      'Automated Figma-to-CSS variable pipeline and accessible component library powering six product teams.',
-    stack: ['TypeScript', 'Next.js', 'Style Dictionary', 'Radix UI', 'Playwright'],
+      'AI chatbot assistant developed during the AI4Gov internship to help communities process Civil Registry Documents—such as Birth, Marriage, and Death Certificates—using a RAG system.',
+    stack: ['RAG System', 'AI Chatbot', 'LLM', 'AI-Augmented Dev', 'Civic Tech'],
     metrics: [
-      { label: 'Bundle Size', value: '-41%' },
-      { label: 'WCAG AA', value: '100%' },
-      { label: 'Teams', value: '6' },
+      { label: 'Program', value: 'AI4Gov' },
+      { label: 'Architecture', value: 'RAG' },
+      { label: 'Focus', value: 'Civic Docs' },
     ],
     challenge:
-      'Six web apps had drifted into mismatched spacing, contrast regressions, and duplicated modal/popover logic.',
+      'Navigating civil registry requirements and procedures for Birth, Marriage, Death Certificates, and related records can be confusing and time-consuming for community members.',
     solution:
-      'Shipped a single token compiler, tree-shakable headless primitives, and automated visual diffing on every pull request.',
+      'Built CLARA with Retrieval-Augmented Generation (RAG) so users get grounded, accessible, step-by-step guidance tailored to civil registry document processes.',
     architecture: {
       frontend:
-        'Modular React component package with CSS custom property themes, strict keyboard support, and interactive docs.',
+        'Conversational chatbot UI focused on clear, citizen-friendly responses for document requirements and process guidance.',
       api:
-        'Webhook sync service normalizing Figma variables into CSS, Tailwind tokens, and mobile JSON outputs via PR automation.',
+        'RAG retrieval pipeline grounding LLM responses in curated civil legal and registry reference documents to reduce hallucinations.',
       infra:
-        'Turborepo monorepo with Playwright visual regression checks and semantic releases to a private registry.',
+        'Developed using AI-augmented engineering workflows focused on rapid iteration, accuracy verification, and practical public-service impact.',
     },
-    liveUrl: 'https://example.com/verve-studio',
-    repoUrl: 'https://github.com/example/verve-studio',
+    liveUrl: 'https://github.com/anthony-celeres',
+    repoUrl: 'https://github.com/anthony-celeres',
   },
   {
-    id: 'pulse-canvas',
-    title: 'Pulse Canvas',
-    subtitle: 'Multiplayer Spatial Whiteboard',
-    category: 'Creative',
-    year: '2025',
+    id: 'auto-fio',
+    title: 'auto-fio',
+    subtitle: 'Automated fio Benchmark GUI Library',
+    category: 'Open Source',
+    year: '2025 — Present',
     tagColor: '#0A84FF',
-    iconKey: 'layers',
+    iconKey: 'activity',
     iconGradient: 'linear-gradient(180deg, #64D2FF 0%, #0A84FF 100%)',
     summary:
-      'Collaborative infinite whiteboard with CRDT conflict resolution, smooth 60fps pan/zoom, and live cursor presence.',
-    stack: ['Three.js', 'Yjs', 'Node.js', 'PostgreSQL', 'Redis'],
+      'Ongoing Python library published on PyPI that wraps fio (Flexible IO Tester) with a GUI to automatically benchmark and discover the optimal block size for external storage devices.',
+    stack: ['Python', 'PyPI', 'fio', 'GUI', 'Storage Benchmarking'],
     metrics: [
-      { label: 'Live Editors', value: '250+' },
-      { label: 'Sync RTT', value: '42 ms' },
-      { label: 'Frame Rate', value: '60 fps' },
+      { label: 'Registry', value: 'PyPI' },
+      { label: 'Status', value: 'Ongoing' },
+      { label: 'Interface', value: 'GUI' },
     ],
     challenge:
-      'Remote design critiques stuttered on large wireframes, and simultaneous edits caused lost annotations.',
+      'Finding the optimal block size on an external storage device with fio usually requires running repetitive CLI commands and manually comparing raw throughput results.',
     solution:
-      'Moved rendering onto a GPU-friendly spatial layer powered by Yjs CRDT state syncing with binary delta compression.',
+      'Created auto-fio to provide an approachable GUI where users can configure and automate fio runs to identify the best-performing block size automatically.',
     architecture: {
       frontend:
-        'Hardware-accelerated viewport with damped inertia, frustum culling, and live presence cursors via requestAnimationFrame.',
+        'User-friendly desktop GUI allowing quick configuration of target external devices and automated block-size test sweeps.',
       api:
-        'Stateful Node.js WebSocket relay managing room awareness, binary Yjs update deltas, and signed JWT permissions.',
+        'Python orchestration layer wrapping fio (Flexible IO Tester) execution, parsing benchmark output, and ranking block-size performance.',
       infra:
-        'Periodic CRDT document compaction into PostgreSQL with S3 asset storage and Redis adapter for horizontal scaling.',
+        'Packaged and distributed as an open-source Python library via the Python Package Index (PyPI).',
     },
-    liveUrl: 'https://example.com/pulse-canvas',
-    repoUrl: 'https://github.com/example/pulse-canvas',
+    liveUrl: 'https://pypi.org',
+    repoUrl: 'https://github.com/anthony-celeres',
   },
   {
-    id: 'kinfolk-commerce',
-    title: 'Kinfolk Commerce',
-    subtitle: 'Headless Editorial Storefront',
-    category: 'Full-Stack',
-    year: '2024',
+    id: 'cfm64',
+    title: 'cfm64',
+    subtitle: 'Celeres-Feistel Mix64',
+    category: 'Open Source',
+    year: '2025 — Present',
     tagColor: '#FF9F0A',
     iconKey: 'shoppingBag',
     iconGradient: 'linear-gradient(180deg, #FFB340 0%, #D97706 100%)',
     summary:
-      'Bespoke storefront for an independent ceramics house pairing print-grade photography with sub-second checkout.',
-    stack: ['Next.js', 'PostgreSQL', 'Prisma', 'Stripe', 'Edge Cache'],
+      'Ongoing Python library on PyPI implementing cryptography-based index permutation with Block Sequential Access to optimize textual data loading.',
+    stack: ['Python', 'PyPI', 'Feistel Network', 'Cryptography', 'Data Loading'],
     metrics: [
-      { label: 'Conversion', value: '+29%' },
-      { label: 'Lighthouse', value: '99' },
-      { label: 'Mobile LCP', value: '0.9 s' },
+      { label: 'Registry', value: 'PyPI' },
+      { label: 'Status', value: 'Ongoing' },
+      { label: 'Access', value: 'Block Seq.' },
     ],
     challenge:
-      'A sluggish legacy store lost mobile shoppers during high-traffic limited-edition ceramic drops.',
+      'Purely random index shuffling over large textual datasets harms locality and slows down sequential storage reads during data loading.',
     solution:
-      'Built an edge-cached catalog with atomic inventory reservation holds and a single-sheet Stripe checkout.',
+      'Designed cfm64 (Celeres-Feistel Mix64) using Feistel-based index permutation paired with Block Sequential Access for deterministic, cache-friendly shuffled loading.',
     architecture: {
       frontend:
-        'App Router storefront using streaming server components, responsive AVIF media, and minimal client JavaScript.',
+        'Clean Python library API designed for straightforward integration into textual data loading pipelines.',
       api:
-        'Idempotent Stripe webhooks, optimistic cart updates, and temporary reservation locks against overselling.',
+        '64-bit Feistel-network index mixer generating bijective permutations without materializing massive shuffle arrays in memory.',
       infra:
-        'Serverless Postgres with Prisma pooling, global CDN edge caching, and synthetic checkout uptime monitoring.',
+        'Published as an ongoing open-source package on PyPI targeting efficient block-sequential textual data access.',
     },
-    liveUrl: 'https://example.com/kinfolk-commerce',
-    repoUrl: 'https://github.com/example/kinfolk-commerce',
+    liveUrl: 'https://pypi.org',
+    repoUrl: 'https://github.com/anthony-celeres',
   },
 ];
 
 export const SKILLS: SkillGroup[] = [
   {
-    group: 'Frontend & UI',
-    items: ['React 19', 'TypeScript', 'Next.js', 'CSS Architecture', 'Radix UI', 'Framer / Motion'],
+    group: 'Languages & Web',
+    items: ['Python', 'TypeScript', 'JavaScript', 'React', 'HTML / CSS', 'Full-Stack Web'],
   },
   {
-    group: 'Backend & Data',
-    items: ['Node.js', 'Go', 'PostgreSQL', 'Redis', 'ClickHouse', 'WebSockets / REST'],
+    group: 'AI & Systems',
+    items: ['RAG Systems', 'AI-Augmented Development', 'LLM Chatbots', 'fio / Storage I/O', 'Feistel Permutation'],
   },
   {
-    group: 'Creative & Tooling',
-    items: ['Canvas 2D', 'Three.js', 'Playwright', 'Turborepo', 'Vite', 'GitHub Actions'],
+    group: 'Tooling & Platforms',
+    items: ['PyPI Packaging', 'Git & GitHub', 'GUI Development', 'Vite', 'Data Loading Optimization'],
   },
 ];
 
 export const EXPERIENCE: ExperienceItem[] = [
   {
-    period: '2024 — Present',
-    role: 'Staff Frontend / Full-Stack Engineer',
-    company: 'Atelier Digital',
-    location: 'San Francisco · Remote',
+    period: 'Aug 2026 — Present',
+    role: 'Student Assistant',
+    company: 'MMH · Visayas State University',
+    location: 'Baybay City, Leyte, PH',
     highlight:
-      'Leading interactive web architecture, design systems, and flagship product launches for developer tools.',
+      'Developing mahogany-syc, an ongoing dormitory management portal featuring a complex occupant retention Evaluation System, payments, attendance, violations, and resident workflows.',
   },
   {
-    period: '2021 — 2024',
-    role: 'Senior Product Engineer',
-    company: 'Northstar Systems',
-    location: 'New York, NY',
+    period: 'Jun 2026 — Jul 2026',
+    role: 'Student Intern',
+    company: 'AI4Gov',
+    location: 'Internship · Civic AI',
     highlight:
-      'Built realtime observability dashboards and unified six apps onto a single multi-brand token system.',
+      'Developed CLARA (Civil Legal And Registry Assistant), a RAG-powered AI chatbot for civil registry document processing (Birth, Marriage, Death Certificates, etc.), gaining extensive experience in AI-Augmented Development.',
   },
   {
-    period: '2019 — 2021',
-    role: 'Frontend Developer',
-    company: 'Mono Studio',
-    location: 'Brooklyn, NY',
+    period: 'Nov 2025 — Present',
+    role: 'Open Source Developer',
+    company: 'Python Package Index (PyPI)',
+    location: 'Open Source · Remote',
     highlight:
-      'Delivered editorial commerce storefronts, interactive product demos, and high-converting launch sites.',
+      'Building ongoing Python libraries including auto-fio (GUI-based automation for finding optimal block sizes with fio) and cfm64 (Celeres-Feistel Mix64 for cryptography-based index permutation with Block Sequential Access).',
   },
 ];
 
 export const EDUCATION: EducationItem[] = [
   {
-    period: '2015 — 2019',
+    period: '2023 — Present',
     degree: 'B.S. in Computer Science',
-    school: 'University of Your Choice',
-    location: 'City, Country',
+    school: 'Visayas State University',
+    location: 'Baybay City, Leyte, PH',
     details:
-      'Focused on software engineering, web technologies, databases, and human-computer interaction.',
-  },
-  {
-    period: '2023',
-    degree: 'Full-Stack Web & Cloud Certification',
-    school: 'Online Academy / Program',
-    location: 'Remote',
-    details:
-      'Hands-on coursework covering TypeScript, modern React architecture, REST/WebSocket APIs, and PostgreSQL.',
+      'Active student developer working on full-stack campus systems, AI/RAG civic applications, and open-source Python libraries.',
   },
 ];
 
 export const CERTIFICATES_ACHIEVEMENTS: AchievementItem[] = [
   {
-    year: '2025',
-    title: 'AWS Certified Developer — Associate',
-    issuer: 'Amazon Web Services',
-    type: 'Certificate',
-    details:
-      'Validated expertise in developing, deploying, and debugging cloud-native applications on AWS.',
-  },
-  {
-    year: '2024',
-    title: 'Meta Front-End Developer Professional Certificate',
-    issuer: 'Meta · Coursera',
-    type: 'Certificate',
-    details:
-      'Completed intensive projects covering React, responsive UI systems, testing, and UX engineering.',
-  },
-  {
-    year: '2024',
-    title: '1st Place — Full-Stack Web Hackathon',
-    issuer: 'Tech Community Summit',
+    year: '2026',
+    title: 'AI4Gov Internship — CLARA Civic AI Project',
+    issuer: 'AI4Gov',
     type: 'Achievement',
     details:
-      'Led a 3-person team to ship a real-time collaborative productivity app in 24 hours.',
+      'Completed intensive internship focused on AI-Augmented Development and built a RAG-based civil registry assistant.',
+  },
+  {
+    year: '2025 — Present',
+    title: 'PyPI Open Source Author (auto-fio & cfm64)',
+    issuer: 'Python Package Index (PyPI)',
+    type: 'Achievement',
+    details:
+      'Publishing and actively maintaining original Python libraries for automated storage benchmarking and textual data loading optimization.',
   },
 ];

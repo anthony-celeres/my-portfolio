@@ -79,8 +79,8 @@ export function TerminalApp({
 
     if (lower === 'whoami') {
       append([
-        { type: 'out', text: 'Anthony Celeres — Frontend & Full-Stack Engineer' },
-        { type: 'muted', text: 'Crafting tactile interfaces & resilient web systems.' },
+        { type: 'out', text: 'Anthony Celeres — Full-Stack & Open Source Developer' },
+        { type: 'muted', text: 'PyPI Author (auto-fio, cfm64) · AI4Gov Intern · MMH VSU' },
       ]);
       return;
     }
@@ -90,9 +90,9 @@ export function TerminalApp({
         { type: 'accent', text: 'anthony@macbook-pro' },
         { type: 'muted', text: '-------------------' },
         { type: 'out', text: 'OS:       macOS Portfolio Edition' },
-        { type: 'out', text: 'Role:     Frontend / Full-Stack Developer' },
-        { type: 'out', text: 'Stack:    React 19, TypeScript, Node.js, Go, Postgres' },
-        { type: 'out', text: 'Projects: 4 featured case studies' },
+        { type: 'out', text: 'Role:     Full-Stack & Open Source Developer' },
+        { type: 'out', text: 'Focus:    Python/PyPI, RAG & AI-Augmented Dev, Web Portals' },
+        { type: 'out', text: 'Projects: mahogany-syc, CLARA, auto-fio, cfm64' },
       ]);
       return;
     }

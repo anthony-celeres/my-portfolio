@@ -22,8 +22,8 @@ interface FinderAppProps {
 const CATEGORIES: { id: 'All' | ProjectCategory; label: string; color: string }[] = [
   { id: 'All', label: 'All Projects', color: '#0A84FF' },
   { id: 'Full-Stack', label: 'Full-Stack', color: '#FF453A' },
-  { id: 'Frontend', label: 'Frontend', color: '#30D158' },
-  { id: 'Creative', label: 'Creative', color: '#BF5AF2' },
+  { id: 'AI / RAG', label: 'AI / RAG', color: '#30D158' },
+  { id: 'Open Source', label: 'Open Source', color: '#FF9F0A' },
 ];
 
 function ProjectGlyph({ iconKey, size }: { iconKey: ProjectItem['iconKey']; size: number }) {
