@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { ChevronLeft } from 'lucide-react';
 import type { AppId } from '../data/portfolio';
 
@@ -8,6 +8,7 @@ const RESIZE_DIRS: ResizeDir[] = ['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw'];
 interface MacWindowProps {
   id: AppId;
   title: string;
+  mobileTitle?: string;
   isFocused: boolean;
   isMaximized: boolean;
   zIndex: number;
@@ -27,6 +28,7 @@ interface MacWindowProps {
 export function MacWindow({
   id,
   title,
+  mobileTitle,
   isFocused,
   isMaximized,
   zIndex,
@@ -54,6 +56,43 @@ export function MacWindow({
     origW: number;
     origH: number;
   } | null>(null);
+  const getDefaultMobileTop = () => {
+    if (typeof window === 'undefined') return 260;
+    const topRow = document.querySelector('.ios-top-row');
+    if (topRow) {
+      const rect = topRow.getBoundingClientRect();
+      if (rect.bottom > 80) {
+        return Math.round(rect.bottom + 36);
+      }
+    }
+    return Math.round(window.innerHeight * 0.30);
+  };
+
+  const [mobileSheetTop, setMobileSheetTop] = useState<number>(() => getDefaultMobileTop());
+  const [sheetDragging, setSheetDragging] = useState(false);
+  const sheetDragRef = useRef<{ startY: number; origTop: number } | null>(null);
+
+  const handleSheetPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (window.innerWidth > 820) return;
+    sheetDragRef.current = { startY: e.clientY, origTop: mobileSheetTop };
+    setSheetDragging(true);
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+
+  const handleSheetPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const sd = sheetDragRef.current;
+    if (!sd) return;
+    const dy = e.clientY - sd.startY;
+    const defaultTop = getDefaultMobileTop();
+    setMobileSheetTop(Math.max(10, Math.min(defaultTop, sd.origTop + dy)));
+  };
+
+  const handleSheetPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!sheetDragRef.current) return;
+    sheetDragRef.current = null;
+    setSheetDragging(false);
+    e.currentTarget.releasePointerCapture?.(e.pointerId);
+  };
 
   const handleTitlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (isMaximized || e.button !== 0 || window.innerWidth <= 820) return;
@@ -157,24 +196,58 @@ export function MacWindow({
 
   return (
     <section
-      className={`mac-window ${isFocused ? 'focused' : ''} ${isMaximized ? 'maximized' : ''}`}
+      className={`mac-window ${isFocused ? 'focused' : ''} ${isMaximized ? 'maximized' : ''} ${sheetDragging ? 'sheet-dragging' : ''}`}
       style={{
         left: position.x,
         top: position.y,
         width: size.width,
         height: size.height,
         zIndex,
+        ['--sheet-top' as string]: `${mobileSheetTop}px`,
       }}
       onPointerDown={() => onFocus(id)}
       aria-label={title}
     >
-      <div className="mobile-sheet-grabber mobile-only" aria-hidden="true" />
+      <div
+        className="mobile-sheet-grabber-zone mobile-only"
+        onPointerDown={handleSheetPointerDown}
+        onPointerMove={handleSheetPointerMove}
+        onPointerUp={handleSheetPointerUp}
+        onPointerCancel={handleSheetPointerUp}
+        aria-label="Drag to resize sheet height"
+      >
+        <div className="mobile-sheet-grabber" aria-hidden="true" />
+      </div>
       <div
         className="mac-titlebar"
-        onPointerDown={handleTitlePointerDown}
-        onPointerMove={handleTitlePointerMove}
-        onPointerUp={handleTitlePointerUp}
-        onPointerCancel={handleTitlePointerUp}
+        onPointerDown={(e) => {
+          if (window.innerWidth <= 820) {
+            handleSheetPointerDown(e);
+          } else {
+            handleTitlePointerDown(e);
+          }
+        }}
+        onPointerMove={(e) => {
+          if (window.innerWidth <= 820) {
+            handleSheetPointerMove(e);
+          } else {
+            handleTitlePointerMove(e);
+          }
+        }}
+        onPointerUp={(e) => {
+          if (window.innerWidth <= 820) {
+            handleSheetPointerUp(e);
+          } else {
+            handleTitlePointerUp(e);
+          }
+        }}
+        onPointerCancel={(e) => {
+          if (window.innerWidth <= 820) {
+            handleSheetPointerUp(e);
+          } else {
+            handleTitlePointerUp(e);
+          }
+        }}
         onDoubleClick={() => onToggleMaximize(id)}
       >
         <div
@@ -223,7 +296,10 @@ export function MacWindow({
           <span>Home</span>
         </button>
 
-        <div className="mac-window-title">{title}</div>
+        <div className="mac-window-title">
+          <span className="desktop-only">{title}</span>
+          <span className="mobile-only">{mobileTitle ?? title}</span>
+        </div>
         <div aria-hidden="true" />
       </div>
 

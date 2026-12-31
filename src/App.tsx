@@ -63,6 +63,15 @@ const APP_SHORT_LABELS: Record<AppId, string> = {
   mail: 'Mail',
 };
 
+const MOBILE_APP_TITLES: Record<AppId, string> = {
+  finder: 'Projects',
+  photos: 'Photos',
+  about: 'About',
+  terminal: 'Terminal',
+  resume: 'Resume',
+  mail: 'Mail',
+};
+
 function createInitialWindows(): Record<AppId, WindowState> {
   const vw = typeof window !== 'undefined' ? window.innerWidth : 1440;
   const vh = typeof window !== 'undefined' ? window.innerHeight : 900;
@@ -413,7 +422,7 @@ export default function App() {
               >
                 <NotebookPen size={23} strokeWidth={2.1} color="#27272A" />
               </span>
-              <span className="desktop-icon-label">Notes</span>
+              <span className="desktop-icon-label">About</span>
             </button>
 
             <button
@@ -447,6 +456,7 @@ export default function App() {
             key={id}
             id={id}
             title={APP_TITLES[id]}
+            mobileTitle={MOBILE_APP_TITLES[id]}
             isFocused={focusedApp === id}
             isMaximized={win.maximized}
             zIndex={win.zIndex}
