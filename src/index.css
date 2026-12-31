@@ -259,6 +259,17 @@ textarea {
   padding: 0 9px;
 }
 
+.menubar-logo {
+  height: 13px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+[data-appearance='light'] .menubar-logo {
+  filter: invert(1);
+}
+
 .menubar-app-name {
   font-weight: 700;
 }

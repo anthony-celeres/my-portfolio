@@ -87,7 +87,11 @@ export function MenuBar({
             onClick={() => setOpenMenu((m) => (m === 'apple' ? null : 'apple'))}
             aria-label="Portfolio menu"
           >
-            
+            <img
+              src="/logo-transparent.png"
+              alt="Anthony Celeres"
+              className="menubar-logo"
+            />
           </button>
           <span className="menubar-item menubar-app-name desktop-only">{activeAppLabel}</span>
           <button type="button" className="menubar-item desktop-only" onClick={() => onOpenApp('finder')}>
