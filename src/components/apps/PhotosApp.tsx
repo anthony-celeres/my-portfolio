@@ -73,7 +73,7 @@ export function PhotosApp({ avatarSrc, onOpenProjects }: PhotosAppProps) {
       <div className="photos-main">
         <div className="photos-toolbar">
           <div className="photos-toolbar-title">
-            <span>{album === 'favorites' ? 'Favorites' : album === 'portrait' ? 'Portrait' : 'Featured Portrait'}</span>
+            <span className="desktop-only">{album === 'favorites' ? 'Favorites' : album === 'portrait' ? 'Portrait' : 'Featured Portrait'}</span>
             <span className="photos-toolbar-date">Dec 31, 2026</span>
           </div>
 
@@ -156,7 +156,7 @@ export function PhotosApp({ avatarSrc, onOpenProjects }: PhotosAppProps) {
                 </div>
                 <div className="photos-meta-row">
                   <span>Focus</span>
-                  <span>React · TS · Full-Stack</span>
+                  <span>Python · AI/RAG · Full-Stack</span>
                 </div>
               </div>
 

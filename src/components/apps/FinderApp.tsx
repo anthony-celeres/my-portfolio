@@ -3,6 +3,7 @@ import {
   Activity,
   ArrowUpRight,
   ChevronLeft,
+  ChevronRight,
   Code2,
   Folder,
   Layers,
@@ -73,8 +74,8 @@ export function FinderApp({ activeProjectId, onSelectProjectId }: FinderAppProps
   return (
     <div className="finder-shell">
       {/* Authentic Finder Toolbar */}
-      <div className="finder-toolbar">
-        <div className="finder-toolbar-left">
+      <div className={`finder-toolbar ${activeProject ? 'in-detail' : ''}`}>
+        <div className={`finder-toolbar-left ${activeProject ? '' : 'desktop-only'}`}>
           <button
             type="button"
             className="finder-nav-btn"
@@ -105,7 +106,7 @@ export function FinderApp({ activeProjectId, onSelectProjectId }: FinderAppProps
 
         {!activeProject && (
           <div className="finder-toolbar-right">
-            <div className="finder-view-switch" role="group" aria-label="View mode">
+            <div className="finder-view-switch desktop-only" role="group" aria-label="View mode">
               <button
                 type="button"
                 className={`finder-tool-icon ${viewMode === 'grid' ? 'active' : ''}`}
@@ -324,10 +325,14 @@ export function FinderApp({ activeProjectId, onSelectProjectId }: FinderAppProps
                   >
                     <ProjectGlyph iconKey={project.iconKey} size={28} />
                   </span>
-                  <span className="finder-grid-name">{project.title}</span>
-                  <span className="finder-grid-meta">
-                    {project.category} · {project.year}
-                  </span>
+                  <div className="finder-grid-text">
+                    <span className="finder-grid-name">{project.title}</span>
+                    <span className="finder-grid-sub mobile-only">{project.subtitle}</span>
+                    <span className="finder-grid-meta">
+                      {project.category} · {project.year}
+                    </span>
+                  </div>
+                  <ChevronRight size={16} className="finder-grid-chevron mobile-only" aria-hidden="true" />
                 </button>
               ))}
             </div>

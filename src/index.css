@@ -106,13 +106,21 @@ textarea {
   display: contents;
 }
 
+.mobile-sheet-grabber-zone {
+  width: 100%;
+  padding: 10px 0 4px;
+  display: flex;
+  justify-content: center;
+  cursor: ns-resize;
+  touch-action: none;
+  flex-shrink: 0;
+}
+
 .mobile-sheet-grabber {
-  width: 38px;
+  width: 40px;
   height: 4.5px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.28);
-  margin: 8px auto 0;
-  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.34);
 }
 
 [data-appearance='light'] .mobile-sheet-grabber {
@@ -1143,6 +1151,28 @@ textarea {
   height: 62px;
 }
 
+.finder-grid-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+}
+
+.finder-grid-sub {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.finder-grid-chevron {
+  color: var(--ink-muted);
+  opacity: 0.65;
+  flex-shrink: 0;
+}
+
 .finder-grid-name {
   font-size: 12.5px;
   font-weight: 600;
@@ -1374,12 +1404,14 @@ textarea {
 .mac-btn-primary {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  padding: 7px 14px;
-  border-radius: 7px;
+  min-height: 38px;
+  padding: 9px 16px;
+  border-radius: 9px;
   background: var(--accent);
   color: #fff;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
 }
 
@@ -1390,12 +1422,14 @@ textarea {
 .mac-btn-secondary {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  padding: 7px 14px;
-  border-radius: 7px;
+  min-height: 38px;
+  padding: 9px 16px;
+  border-radius: 9px;
   background: var(--surface-sub);
   border: 1px solid var(--border);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
 }
 
@@ -2111,25 +2145,116 @@ textarea {
     display: none;
   }
 
+  .photos-toolbar {
+    height: 40px;
+    padding: 0 14px;
+  }
+
+  .photos-toolbar-date {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-muted);
+  }
+
+  .photos-content,
   .photos-content.with-info {
-    grid-template-columns: 1fr;
-    grid-template-rows: minmax(220px, 1fr) auto;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .photos-stage {
+    flex: 0 0 auto;
+    padding: 14px 16px;
+    background: transparent;
+  }
+
+  .photos-hero-img {
+    width: 100%;
+    max-width: 380px;
+    aspect-ratio: 1 / 1;
+    border-radius: 16px;
   }
 
   .photos-inspector {
     border-left: none;
     border-top: 1px solid var(--border-subtle);
+    padding: 16px;
+    flex: 0 0 auto;
+    background: var(--surface-sub);
+    margin: 0 14px 18px;
+    border-radius: 16px;
+    border: 1px solid var(--border-subtle);
   }
 
   .mac-window {
-    top: calc(10px + env(safe-area-inset-top, 0px)) !important;
+    top: var(--sheet-top, 12px) !important;
     left: 0 !important;
     width: 100vw !important;
-    height: calc(100dvh - 10px - env(safe-area-inset-top, 0px)) !important;
+    height: calc(100dvh - var(--sheet-top, 12px)) !important;
     border-radius: 24px 24px 0 0 !important;
     border-top: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(24, 24, 30, 0.82);
     z-index: 950 !important;
     animation: sheetSlideUp 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: top 0.14s ease-out, height 0.14s ease-out;
+  }
+
+  .mac-window.sheet-dragging {
+    transition: none;
+  }
+
+  .mac-btn-primary,
+  .mac-btn-secondary {
+    min-height: 44px;
+    padding: 11px 18px;
+    font-size: 14px;
+    border-radius: 12px;
+  }
+
+  .mail-social-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+  }
+
+  [data-appearance='light'] .mac-window {
+    background: rgba(248, 248, 252, 0.88);
+  }
+
+  /* Compact grouped iOS Mail compose layout */
+  .mail-body {
+    padding: 16px;
+    gap: 0;
+    justify-content: flex-start;
+  }
+
+  .mail-field {
+    background: var(--surface-sub);
+    border: 1px solid var(--border-subtle);
+    border-bottom: none;
+    padding: 12px 14px;
+  }
+
+  .mail-field:first-child {
+    border-radius: 14px 14px 0 0;
+  }
+
+  .mail-textarea {
+    flex: 0 0 auto;
+    min-height: 156px;
+    background: var(--surface-sub);
+    border: 1px solid var(--border-subtle);
+    border-radius: 0 0 14px 14px;
+    padding: 14px;
+  }
+
+  .mail-footer {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    background: var(--surface-sub);
   }
 
   @keyframes sheetSlideUp {
@@ -2146,7 +2271,8 @@ textarea {
   .mac-titlebar {
     height: 40px;
     padding: 0 12px;
-    cursor: default;
+    cursor: ns-resize;
+    touch-action: none;
     border-bottom: 1px solid var(--border-subtle);
   }
 
@@ -2157,12 +2283,28 @@ textarea {
   .finder-toolbar {
     height: auto;
     min-height: 44px;
-    flex-wrap: wrap;
     padding: 8px 12px;
+    background: transparent;
+  }
+
+  .finder-toolbar-right {
+    width: 100%;
+  }
+
+  .finder-search {
+    flex: 1;
+    height: 36px;
+    border-radius: 10px;
+    padding: 0 12px;
   }
 
   .finder-search input {
-    width: 84px;
+    width: 100%;
+    font-size: 14px;
+  }
+
+  .finder-statusbar {
+    display: none;
   }
 
   .finder-body {
@@ -2179,25 +2321,34 @@ textarea {
   }
 
   .finder-sidebar {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    display: flex;
     gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: transparent;
     border-right: none;
     border-bottom: 1px solid var(--border-subtle);
-    padding: 8px 10px;
+    padding: 8px 12px;
+  }
+
+  .finder-sidebar::-webkit-scrollbar {
+    display: none;
   }
 
   .sidebar-item {
-    width: 100%;
+    flex-shrink: 0;
+    width: auto;
     justify-content: center;
-    padding: 6px 4px;
-    font-size: 11px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
     white-space: nowrap;
     margin-bottom: 0;
+    background: var(--surface-sub);
   }
 
   .sidebar-item-left {
-    gap: 4px;
+    gap: 6px;
   }
 
   .sidebar-count {
@@ -2208,15 +2359,47 @@ textarea {
     display: none;
   }
 
+  /* Rich vertical iOS project cards instead of sparse 3-col grid */
   .finder-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px 8px;
-    padding: 16px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 12px 24px;
+  }
+
+  .finder-grid-item {
+    flex-direction: row;
+    text-align: left;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 16px;
+    background: var(--surface-sub);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .finder-grid-item:hover {
+    transform: none;
   }
 
   .finder-grid-icon {
-    width: 54px;
-    height: 54px;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+  }
+
+  .finder-grid-text {
+    align-items: flex-start;
+    flex: 1;
+    gap: 2px;
+  }
+
+  .finder-grid-name {
+    font-size: 14px;
+  }
+
+  .finder-grid-meta {
+    font-size: 11px;
+    white-space: nowrap;
   }
 
   .finder-detail {
