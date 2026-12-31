@@ -62,7 +62,7 @@ export function MailApp({ onCopyEmail, copiedEmail }: MailAppProps) {
       <div className="mail-footer">
         <div className="mail-social-links">
           <a
-            href="https://github.com"
+            href="https://github.com/anthony-celeres"
             target="_blank"
             rel="noreferrer"
             className="mail-social-btn"
@@ -74,7 +74,7 @@ export function MailApp({ onCopyEmail, copiedEmail }: MailAppProps) {
             </svg>
           </a>
           <a
-            href="https://linkedin.com"
+            href="https://www.linkedin.com/in/aceleres-nimbus"
             target="_blank"
             rel="noreferrer"
             className="mail-social-btn"
@@ -86,7 +86,7 @@ export function MailApp({ onCopyEmail, copiedEmail }: MailAppProps) {
             </svg>
           </a>
           <a
-            href="https://x.com"
+            href="https://x.com/tonioJPEG"
             target="_blank"
             rel="noreferrer"
             className="mail-social-btn"
