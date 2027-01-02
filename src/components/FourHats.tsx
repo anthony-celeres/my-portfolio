@@ -11,15 +11,7 @@ export function FourHats() {
       id="ac-roles"
       className="ac-band ac-dark ac-noise"
       data-nav-tone="dark"
-      data-xray="roles"
     >
-      <div className="ac-xr" aria-hidden="true">
-        <span className="ac-xr__k">x-ray · range</span>
-        <span className="ac-xr__v">
-          Breaks multidisciplinary engineering into four clear hats so visitors quickly see where their problem fits.
-        </span>
-      </div>
-
       <div className="ac-wrap">
         <div className="ac-roles__head">
           <h2 className="ac-h2">

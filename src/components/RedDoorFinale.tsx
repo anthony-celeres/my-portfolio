@@ -30,15 +30,7 @@ export function RedDoorFinale({ plan }: RedDoorFinaleProps) {
       id="ac-apply"
       className="ac-door"
       data-nav-tone="dark"
-      data-xray="door"
     >
-      <div className="ac-xr" aria-hidden="true">
-        <span className="ac-xr__k">x-ray · convert</span>
-        <span className="ac-xr__v">
-          Theatrical Red Door finale turns contact into a memorable click while carrying the user&apos;s Scope a Build recommendation forward.
-        </span>
-      </div>
-
       <div className="ac-door__floor" aria-hidden="true" />
 
       <div className="ac-wrap ac-door__grid">

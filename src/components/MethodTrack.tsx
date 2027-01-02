@@ -9,15 +9,7 @@ export function MethodTrack() {
       id="ac-method"
       className="ac-band ac-grey"
       data-nav-tone="light"
-      data-xray="method"
     >
-      <div className="ac-xr" aria-hidden="true">
-        <span className="ac-xr__k">x-ray · process</span>
-        <span className="ac-xr__v">
-          Turns abstract engineering discipline into six concrete steps from bottleneck diagnosis to shipping in production.
-        </span>
-      </div>
-
       <div className="ac-wrap">
         <div className="ac-eyebrow" style={{ marginBottom: 12 }}>
           06 / how i work

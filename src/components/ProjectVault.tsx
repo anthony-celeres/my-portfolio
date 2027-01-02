@@ -34,15 +34,7 @@ export function ProjectVault() {
       id="ac-work"
       className="ac-band ac-grey"
       data-nav-tone="light"
-      data-xray="vault"
     >
-      <div className="ac-xr" aria-hidden="true">
-        <span className="ac-xr__k">x-ray · project vault</span>
-        <span className="ac-xr__v">
-          Interactive fanned deck lets visitors filter by domain and inspect architecture breakdowns without leaving the page.
-        </span>
-      </div>
-
       <div className="ac-wrap">
         <div className="ac-vault__head">
           <div>

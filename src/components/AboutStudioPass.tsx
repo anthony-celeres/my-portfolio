@@ -19,15 +19,7 @@ export function AboutStudioPass() {
     <section
       className="ac-band ac-off"
       data-nav-tone="light"
-      data-xray="studio-pass"
     >
-      <div className="ac-xr" aria-hidden="true">
-        <span className="ac-xr__k">x-ray · tactile proof</span>
-        <span className="ac-xr__v">
-          Interactive 3D lanyard pass rewards curiosity with key stats on the back while pairing voice &amp; engineering rules.
-        </span>
-      </div>
-
       <div className="ac-wrap ac-about__grid">
         <div className="ac-pass-wrap">
           <div className="ac-lanyard" aria-hidden="true">

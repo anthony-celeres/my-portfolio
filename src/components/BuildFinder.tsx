@@ -18,15 +18,7 @@ export function BuildFinder({ answers, plan, onChange }: BuildFinderProps) {
       id="ac-finder"
       className="ac-band ac-redbg ac-noise"
       data-nav-tone="red"
-      data-xray="finder"
     >
-      <div className="ac-xr" aria-hidden="true">
-        <span className="ac-xr__k">x-ray · qualify</span>
-        <span className="ac-xr__v">
-          Interactive 4-question scoping tool prints a tailored build receipt and pre-fills the contact email with project context.
-        </span>
-      </div>
-
       <div className="ac-wrap">
         <div className="ac-eyebrow" style={{ color: 'rgba(244,243,240,0.75)', marginBottom: 12 }}>
           08 / interactive scoping

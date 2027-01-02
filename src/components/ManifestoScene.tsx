@@ -31,16 +31,8 @@ export function ManifestoScene() {
       ref={sectionRef}
       className="ac-mani"
       data-nav-tone="dark"
-      data-xray="manifesto"
     >
       <div className="ac-mani__sticky">
-        <div className="ac-xr" aria-hidden="true">
-          <span className="ac-xr__k">x-ray · conviction</span>
-          <span className="ac-xr__v">
-            Scroll-paced manifesto builds tension before introducing the builder behind the work.
-          </span>
-        </div>
-
         <div className="ac-mani__cols" aria-hidden="true">
           <span />
           <span />

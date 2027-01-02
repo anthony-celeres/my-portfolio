@@ -2,9 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 
 interface StudioNavProps {
-  xrayMode: boolean;
   soundOn: boolean;
-  onToggleXray: () => void;
   onToggleSound: () => void;
 }
 
@@ -17,9 +15,7 @@ const NAV_LINKS = [
 ];
 
 export function StudioNav({
-  xrayMode,
   soundOn,
-  onToggleXray,
   onToggleSound,
 }: StudioNavProps) {
   const [tone, setTone] = useState<'light' | 'dark' | 'red'>('light');
@@ -69,7 +65,7 @@ export function StudioNav({
       <header className={navClass}>
         <a href="#ac-top" className="ac-nav__brand" onClick={() => setMenuOpen(false)}>
           <img src="/ac-logo.png" alt="AC" className="ac-nav__logo-img" />
-          <span className="ac-nav__brand-sub">AC Studio</span>
+          <span className="ac-nav__brand-sub">Dev</span>
         </a>
 
         <nav className="ac-nav__links" aria-label="Primary navigation">
@@ -85,14 +81,6 @@ export function StudioNav({
         </nav>
 
         <div className="ac-nav__right">
-          <button
-            type="button"
-            className={`ac-tg ${xrayMode ? 'is-on' : ''}`}
-            aria-pressed={xrayMode}
-            onClick={onToggleXray}
-          >
-            Code Audit
-          </button>
           <button
             type="button"
             className={`ac-tg ${soundOn ? 'is-on' : ''}`}
@@ -142,13 +130,6 @@ export function StudioNav({
         </div>
 
         <div className="ac-drawer__toggles">
-          <button
-            type="button"
-            className={`ac-tg ${xrayMode ? 'is-on' : ''}`}
-            onClick={onToggleXray}
-          >
-            Code Audit
-          </button>
           <button
             type="button"
             className={`ac-tg ${soundOn ? 'is-on' : ''}`}

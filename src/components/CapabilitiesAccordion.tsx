@@ -7,15 +7,7 @@ export function CapabilitiesAccordion() {
       id="ac-services"
       className="ac-band ac-off"
       data-nav-tone="light"
-      data-xray="capabilities"
     >
-      <div className="ac-xr" aria-hidden="true">
-        <span className="ac-xr__k">x-ray · capabilities</span>
-        <span className="ac-xr__v">
-          Expandable accordion keeps technical depth, real experience (MMH · VSU, AI4Gov, PyPI), and education scannable.
-        </span>
-      </div>
-
       <div className="ac-wrap">
         <div className="ac-eyebrow" style={{ marginBottom: 12 }}>
           07 / capabilities &amp; ledger

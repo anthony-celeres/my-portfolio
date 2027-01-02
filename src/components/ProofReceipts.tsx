@@ -10,15 +10,7 @@ export function ProofReceipts() {
       id="ac-proof"
       className="ac-band ac-off"
       data-nav-tone="light"
-      data-xray="proof"
     >
-      <div className="ac-xr" aria-hidden="true">
-        <span className="ac-xr__k">x-ray · proof + receipts</span>
-        <span className="ac-xr__v">
-          Oversized stats anchor scale while tilted pinned receipt cards let readers inspect concrete project milestones.
-        </span>
-      </div>
-
       <div className="ac-wrap">
         <div className="ac-eyebrow" style={{ marginBottom: 12 }}>
           09 / proof

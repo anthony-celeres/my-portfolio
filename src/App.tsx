@@ -19,11 +19,9 @@ import { RedDoorFinale } from './components/RedDoorFinale';
 import { StudioFooter } from './components/StudioFooter';
 import { VinylPlayer } from './components/VinylPlayer';
 import { CustomCursor } from './components/CustomCursor';
-import { RedThread } from './components/RedThread';
 
 export default function App() {
   const [gateOpen, setGateOpen] = useState(true);
-  const [xrayMode, setXrayMode] = useState(false);
   const [soundOn, setSoundOn] = useState(false);
   const [buildAnswers, setBuildAnswers] = useState<BuildAnswers>(DEFAULT_BUILD_ANSWERS);
 
@@ -34,15 +32,8 @@ export default function App() {
     setGateOpen(false);
   };
 
-  const rootClass = [
-    'ac-studio',
-    xrayMode ? 'ac-xray' : '',
-  ]
-    .filter(Boolean)
-    .join(' ');
-
   return (
-    <div className={rootClass}>
+    <div className="ac-studio">
       <IntroGate
         open={gateOpen}
         onEnter={handleEnter}
@@ -50,13 +41,9 @@ export default function App() {
       />
 
       <StudioNav
-        xrayMode={xrayMode}
         soundOn={soundOn}
-        onToggleXray={() => setXrayMode((prev) => !prev)}
         onToggleSound={() => setSoundOn((prev) => !prev)}
       />
-
-      <RedThread />
 
       <main>
         <HeroStage />
