@@ -331,52 +331,6 @@ a {
   color: var(--off);
 }
 
-/* ---------- Design X-Ray Mode ---------- */
-.ac-xr {
-  display: none;
-}
-
-.ac-xray section[data-xray] {
-  outline: 1.5px dashed rgba(227, 39, 29, 0.65);
-  outline-offset: -6px;
-}
-
-.ac-hero .ac-xr {
-  top: 88px;
-}
-
-.ac-xray .ac-xr {
-  display: inline-flex;
-  flex-direction: column;
-  gap: 3px;
-  position: absolute;
-  top: 20px;
-  right: var(--gut);
-  z-index: 30;
-  max-width: 290px;
-  padding: 10px 12px;
-  background: var(--ink);
-  color: var(--off);
-  border: 1.5px solid var(--red-lit);
-  box-shadow: 4px 4px 0 var(--red);
-  pointer-events: none;
-  font-family: var(--sans);
-}
-
-.ac-xr__k {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--red-lit);
-}
-
-.ac-xr__v {
-  font-size: 12px;
-  line-height: 1.35;
-  color: var(--off);
-}
-
 /* ---------- Intro Gate ---------- */
 .ac-gate {
   position: fixed;
@@ -536,7 +490,7 @@ a {
   top: 0;
   left: 0;
   right: 0;
-  height: 72px;
+  height: 86px;
   z-index: 120;
   display: flex;
   align-items: center;
@@ -575,16 +529,19 @@ a {
 .ac-nav__brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 6px;
   font-family: var(--display);
   font-weight: 800;
-  font-size: 15px;
+  font-size: 19px;
   letter-spacing: -0.02em;
 }
 
 .ac-nav__logo-img {
-  height: 20px;
+  height: 30px;
   width: auto;
+  aspect-ratio: 2000 / 940;
+  object-fit: cover;
+  object-position: 50% 44%;
   display: block;
   mix-blend-mode: multiply;
   transition: filter 0.3s var(--ease);
@@ -599,7 +556,7 @@ a {
 .ac-nav__brand-sub {
   font-family: var(--display);
   font-weight: 800;
-  font-size: 15px;
+  font-size: 19px;
   letter-spacing: -0.02em;
   opacity: 1;
 }
@@ -607,14 +564,14 @@ a {
 .ac-nav__links {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 38px;
 }
 
 .ac-nav__link {
   position: relative;
   font-family: var(--sans);
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 18px;
+  font-weight: 700;
   padding: 4px 0;
   transition: opacity 0.2s;
 }
@@ -640,19 +597,19 @@ a {
 .ac-nav__right {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
 }
 
 .ac-tg {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 7px 11px;
-  border-radius: 10px;
-  border: 1.5px solid var(--line);
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 13px;
+  border: 1.5px solid var(--ink);
   font-family: var(--sans);
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 16px;
+  font-weight: 700;
   transition: background 0.2s, border-color 0.2s, color 0.2s;
   white-space: nowrap;
 }
@@ -664,8 +621,8 @@ a {
 
 .ac-tg::before {
   content: '';
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
   border: 1.5px solid currentColor;
   display: inline-block;
   transition: background 0.2s;
@@ -687,9 +644,9 @@ a {
 }
 
 .ac-nav__cta {
-  padding: 9px 16px;
-  border-radius: 12px;
-  font-size: 13px;
+  padding: 12px 24px;
+  border-radius: 14px;
+  font-size: 16px;
 }
 
 .ac-progress {
@@ -770,23 +727,11 @@ a {
   gap: 10px;
 }
 
-/* ---------- Continuous Red Thread ---------- */
-.ac-thread-rail {
-  position: fixed;
-  top: 72px;
-  right: 12px;
-  bottom: 0;
-  width: 28px;
-  pointer-events: none;
-  z-index: 40;
-  opacity: 0.55;
-}
-
 /* ---------- 01 Hero Stage ---------- */
 .ac-hero {
   position: relative;
   min-height: calc(100svh + 120px);
-  padding: 76px 0 0;
+  padding: 86px 0 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -988,10 +933,11 @@ a {
 .ac-hero__grid {
   position: relative;
   z-index: 5;
+  flex: 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  align-items: start;
-  padding: 6px var(--gut) 0;
+  align-items: center;
+  padding: 0 var(--gut) 88px;
   width: 100%;
 }
 
@@ -1000,13 +946,13 @@ a {
   flex-direction: column;
   align-items: flex-start;
   gap: 18px;
-  max-width: 680px;
+  max-width: 780px;
 }
 
 .ac-hero__h1 {
   font-family: var(--display);
   font-weight: 800;
-  font-size: clamp(36px, min(4.8vw, 8.4vh), 82px);
+  font-size: clamp(44px, min(5.8vw, 9.8vh), 104px);
   line-height: 0.9;
   letter-spacing: -0.045em;
   margin: 4px 0 0;
@@ -1015,7 +961,8 @@ a {
 .ac-hero__line {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.04em;
+  padding-bottom: 0.16em;
+  margin-bottom: -0.12em;
   white-space: nowrap;
 }
 
@@ -1032,6 +979,9 @@ a {
 }
 .ac-hero__line:nth-child(4) > span {
   animation-delay: 0.24s;
+}
+.ac-hero__line:nth-child(5) > span {
+  animation-delay: 0.32s;
 }
 
 @keyframes ac-reveal {
@@ -1101,14 +1051,16 @@ a {
   flex-wrap: wrap;
   align-items: center;
   gap: 18px;
-  font-size: 13px;
-  color: var(--mute);
-  font-weight: 500;
+  font-size: 16px;
+  color: var(--ink);
+  font-weight: 700;
 }
 
 .ac-hero__sig {
-  position: static;
-  margin-top: -6px;
+  position: absolute;
+  left: 32%;
+  bottom: 136px;
+  margin-top: 0;
   display: flex;
   flex-direction: column;
   font-family: 'Caveat', var(--script);
@@ -2813,9 +2765,6 @@ a {
     top: 0;
   }
 
-  .ac-thread-rail {
-    display: none;
-  }
 }
 
 @media (max-width: 640px) {

@@ -45,20 +45,12 @@ export function HeroStage() {
       id="ac-top"
       className="ac-hero"
       data-nav-tone="light"
-      data-xray="hero"
       onMouseMove={handleMove}
       onMouseLeave={(e) => {
         delete e.currentTarget.dataset.clickable;
         setFocusedModel('middle');
       }}
     >
-      <div className="ac-xr" aria-hidden="true">
-        <span className="ac-xr__k">code audit · hook + authority</span>
-        <span className="ac-xr__v">
-          High-contrast statement + role box + dual CTAs establish full-stack, AI/RAG, and PyPI credibility above the fold.
-        </span>
-      </div>
-
       {/* Full-bleed 3-plane studio cutout composition with rack-focus blur */}
       <div
         className="ac-hero__scene"
@@ -94,11 +86,6 @@ export function HeroStage() {
 
       <div className="ac-hero__grid">
         <div className="ac-hero__left">
-          <div className="ac-pill">
-            <span className="ac-dot" aria-hidden="true" />
-            <span>Available for projects</span>
-          </div>
-
           <h1 className="ac-hero__h1">
             <span className="ac-hero__line">
               <span>I build systems</span>
@@ -109,13 +96,16 @@ export function HeroStage() {
               </span>
             </span>
             <span className="ac-hero__line">
+              <span>software</span>
+            </span>
+            <span className="ac-hero__line">
               <span>
-                software <span className="ac-red-txt">harder</span>
+                <span className="ac-red-txt">harder to</span>
               </span>
             </span>
             <span className="ac-hero__line">
               <span>
-                <span className="ac-red-txt">to f*ck up.</span>
+                <span className="ac-red-txt">f*ck up.</span>
               </span>
             </span>
           </h1>
@@ -137,15 +127,9 @@ export function HeroStage() {
             </a>
           </div>
 
-          <div className="ac-hero__meta-row">
-            <div className="ac-hero__meta">
-              <span>Based in the Philippines</span>
-            </div>
-
-            <div className="ac-hero__sig" aria-hidden="true">
-              <span>best,</span>
-              <span>Anthony Celeres</span>
-            </div>
+          <div className="ac-hero__sig" aria-hidden="true">
+            <span>best,</span>
+            <span>Anthony Celeres</span>
           </div>
         </div>
       </div>
