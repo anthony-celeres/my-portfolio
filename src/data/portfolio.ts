@@ -1,12 +1,11 @@
-export type AppId = 'finder' | 'photos' | 'about' | 'terminal' | 'resume' | 'mail';
-export type AppearanceMode = 'light' | 'dark';
-export type WallpaperId = 'sequoia' | 'sonoma' | 'ventura' | 'midnight';
 export type ProjectCategory = 'Full-Stack' | 'AI / RAG' | 'Open Source';
 
-export interface WallpaperOption {
-  id: WallpaperId;
+export interface SocialLink {
+  id: 'github' | 'linkedin' | 'x';
+  index: string;
   label: string;
-  swatch: string;
+  url: string;
+  handle: string;
 }
 
 export interface ProjectMetric {
@@ -22,13 +21,15 @@ export interface ProjectArchitecture {
 
 export interface ProjectItem {
   id: string;
+  index: string;
+  frameCode: string;
   title: string;
   subtitle: string;
   category: ProjectCategory;
   year: string;
-  tagColor: string;
-  iconKey: 'activity' | 'palette' | 'layers' | 'shoppingBag';
-  iconGradient: string;
+  org: string;
+  accent?: boolean;
+  liveLabel: string;
   summary: string;
   stack: string[];
   metrics: ProjectMetric[];
@@ -68,49 +69,136 @@ export interface AchievementItem {
   details: string;
 }
 
+export interface HatRole {
+  id: string;
+  index: string;
+  label: string;
+  short: string;
+  headline: string;
+  description: string;
+  deliverables: string[];
+  tint: string;
+}
+
+export interface MethodStep {
+  index: string;
+  word: string;
+  summary: string;
+  detail: string;
+}
+
+export interface CapabilityItem {
+  index: string;
+  title: string;
+  summary: string;
+  detail: string;
+  pills: string[];
+  ledger?: ExperienceItem[];
+}
+
+export interface FinderQuestion {
+  id: 'building' | 'stage' | 'bottleneck' | 'timeline';
+  index: string;
+  question: string;
+  options: string[];
+}
+
+export interface BuildAnswers {
+  building: string;
+  stage: string;
+  bottleneck: string;
+  timeline: string;
+}
+
+export interface BuildPlan {
+  title: string;
+  subtitle: string;
+  components: [string, string, string];
+  recommendedService: string;
+  mailtoHref: string;
+}
+
+export interface ProofStat {
+  value: string;
+  accent: string;
+  label: string;
+  note: string;
+}
+
+export interface ReceiptCard {
+  id: string;
+  tag: string;
+  title: string;
+  issuer: string;
+  year: string;
+  rotation: string;
+  summary: string;
+  details: string;
+  highlight: string;
+}
+
 export const CONTACT_EMAIL = '23-1-02249@vsu.edu.ph';
+
+export const SOCIAL_LINKS: SocialLink[] = [
+  {
+    id: 'github',
+    index: '01',
+    label: 'GitHub',
+    url: 'https://github.com/anthony-celeres',
+    handle: '@anthony-celeres',
+  },
+  {
+    id: 'linkedin',
+    index: '02',
+    label: 'LinkedIn',
+    url: 'https://www.linkedin.com/in/aceleres-nimbus',
+    handle: 'aceleres-nimbus',
+  },
+  {
+    id: 'x',
+    index: '03',
+    label: 'X',
+    url: 'https://x.com/tonioJPEG',
+    handle: '@tonioJPEG',
+  },
+];
 
 export const PROFILE = {
   name: 'Anthony Celeres',
   initials: 'AC',
   role: 'Full-Stack & Open Source Developer',
-  location: 'Visayas State University, PH',
+  subrole: 'AI / RAG & Systems Builder',
+  location: 'Baybay City, Leyte, PH',
+  coordinates: '10.74° N, 124.79° E',
+  school: 'Visayas State University',
   avatarUrl: '/avatar.jpg',
 };
 
-export const WALLPAPERS: WallpaperOption[] = [
-  {
-    id: 'midnight',
-    label: 'Midnight Pro',
-    swatch: 'linear-gradient(135deg, #060914 0%, #142042 52%, #1d3557 100%)',
-  },
-  {
-    id: 'sequoia',
-    label: 'Obsidian Ember',
-    swatch: 'linear-gradient(135deg, #0f090a 0%, #3d1820 52%, #6e2b1d 100%)',
-  },
-  {
-    id: 'sonoma',
-    label: 'Abyssal Teal',
-    swatch: 'linear-gradient(135deg, #041014 0%, #0b2d36 52%, #134e4a 100%)',
-  },
-  {
-    id: 'ventura',
-    label: 'Ultraviolet Noir',
-    swatch: 'linear-gradient(135deg, #090616 0%, #241247 52%, #4a1747 100%)',
-  },
+export const MANIFESTO_LINES = [
+  'The system.',
+  'The user.',
+  'The architecture.',
+  'The bottleneck.',
+  'The craft.',
+];
+
+export const STUDIO_PASS_STATS = [
+  { value: '4+', label: 'shipped systems' },
+  { value: '2', label: 'PyPI libraries' },
+  { value: '3+', label: 'years building' },
 ];
 
 export const PROJECTS: ProjectItem[] = [
   {
     id: 'mahogany-syc',
+    index: '01',
+    frameCode: 'SYS-01',
     title: 'mahogany-syc',
     subtitle: 'MMH Dormitory Management Portal',
     category: 'Full-Stack',
     year: '2026',
-    tagColor: '#FF453A',
-    iconKey: 'layers',
-    iconGradient: 'linear-gradient(180deg, #FF6961 0%, #D93025 100%)',
+    org: 'MMH · VSU',
+    liveLabel: 'GitHub',
     summary:
       'Ongoing dormitory portal for MMH at Visayas State University designed to streamline daily living with a complex occupant retention Evaluation System, payments, attendance, and violation tracking.',
     stack: ['Full-Stack Web', 'Evaluation Engine', 'Payments', 'Attendance', 'Violations'],
@@ -136,13 +224,15 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'clara',
+    index: '02',
+    frameCode: 'SYS-02',
     title: 'CLARA',
     subtitle: 'Civil Legal And Registry Assistant',
     category: 'AI / RAG',
     year: '2026',
-    tagColor: '#30D158',
-    iconKey: 'palette',
-    iconGradient: 'linear-gradient(180deg, #4CD964 0%, #1E8E3E 100%)',
+    org: 'AI4Gov',
+    accent: true,
+    liveLabel: 'GitHub',
     summary:
       'AI chatbot assistant developed during the AI4Gov internship to help communities process Civil Registry Documents—such as Birth, Marriage, and Death Certificates—using a RAG system.',
     stack: ['RAG System', 'AI Chatbot', 'LLM', 'AI-Augmented Dev', 'Civic Tech'],
@@ -168,13 +258,14 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'auto-fio',
+    index: '03',
+    frameCode: 'SYS-03',
     title: 'auto-fio',
     subtitle: 'Automated fio Benchmark GUI Library',
     category: 'Open Source',
     year: '2025 — Present',
-    tagColor: '#0A84FF',
-    iconKey: 'activity',
-    iconGradient: 'linear-gradient(180deg, #64D2FF 0%, #0A84FF 100%)',
+    org: 'PyPI',
+    liveLabel: 'PyPI',
     summary:
       'Ongoing Python library published on PyPI that wraps fio (Flexible IO Tester) with a GUI to automatically benchmark and discover the optimal block size for external storage devices.',
     stack: ['Python', 'PyPI', 'fio', 'GUI', 'Storage Benchmarking'],
@@ -200,13 +291,14 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'cfm64',
+    index: '04',
+    frameCode: 'SYS-04',
     title: 'cfm64',
     subtitle: 'Celeres-Feistel Mix64',
     category: 'Open Source',
     year: '2025 — Present',
-    tagColor: '#FF9F0A',
-    iconKey: 'shoppingBag',
-    iconGradient: 'linear-gradient(180deg, #FFB340 0%, #D97706 100%)',
+    org: 'PyPI',
+    liveLabel: 'PyPI',
     summary:
       'Ongoing Python library on PyPI implementing cryptography-based index permutation with Block Sequential Access to optimize textual data loading.',
     stack: ['Python', 'PyPI', 'Feistel Network', 'Cryptography', 'Data Loading'],
@@ -229,6 +321,98 @@ export const PROJECTS: ProjectItem[] = [
     },
     liveUrl: 'https://pypi.org',
     repoUrl: 'https://github.com/anthony-celeres',
+  },
+];
+
+export const FOUR_HATS: HatRole[] = [
+  {
+    id: 'fullstack',
+    index: '01',
+    label: 'the full-stack engineer',
+    short: 'Operational portals + workflows',
+    headline: 'Turning messy real-world rules into clean daily systems.',
+    description:
+      'From occupant retention evaluations to payments, attendance, and violation tracking in mahogany-syc at MMH · VSU, I build web applications that handle complex logic without burying users in friction.',
+    deliverables: ['TypeScript & React', 'Modular State & Rules', 'Admin + Resident Flows'],
+    tint: 'linear-gradient(180deg, rgba(151,10,10,0.48), rgba(11,9,9,0.85))',
+  },
+  {
+    id: 'ai-rag',
+    index: '02',
+    label: 'the AI / RAG builder',
+    short: 'Grounded retrieval + civic AI',
+    headline: 'Accuracy first. Confident output second.',
+    description:
+      'Developed CLARA during the AI4Gov internship using Retrieval-Augmented Generation so citizens get grounded, step-by-step guidance for Birth, Marriage, and Death Certificates instead of hallucinated guesses.',
+    deliverables: ['RAG Retrieval Pipelines', 'LLM Chatbot UX', 'AI-Augmented Development'],
+    tint: 'linear-gradient(180deg, rgba(30,28,28,0.35), rgba(11,9,9,0.88))',
+  },
+  {
+    id: 'systems',
+    index: '03',
+    label: 'the systems & storage dev',
+    short: 'Benchmarking + locality',
+    headline: 'Software should cooperate with physical hardware.',
+    description:
+      'Whether wrapping fio in a GUI to discover optimal external-storage block sizes or mixing indices with a 64-bit Feistel network for Block Sequential Access, I care about what happens beneath the abstraction.',
+    deliverables: ['fio Orchestration', 'Feistel Index Permutation', 'Data Loading Optimization'],
+    tint: 'linear-gradient(180deg, rgba(179,17,13,0.52), rgba(11,9,9,0.86))',
+  },
+  {
+    id: 'oss',
+    index: '04',
+    label: 'the open-source author',
+    short: 'PyPI packages + clean APIs',
+    headline: 'Shipping tools others can install and trust.',
+    description:
+      'Actively publishing and maintaining original Python libraries on PyPI—auto-fio and cfm64—with focused APIs, clear docs, and practical engineering intent.',
+    deliverables: ['PyPI Packaging', 'Git & GitHub Workflows', 'GUI & Library Design'],
+    tint: 'linear-gradient(180deg, rgba(45,42,40,0.4), rgba(151,10,10,0.72))',
+  },
+];
+
+export const METHOD_STEPS: MethodStep[] = [
+  {
+    index: '01',
+    word: 'diagnose',
+    summary: 'Find the real bottleneck before writing code.',
+    detail:
+      'Map the manual workflow, retrieval failure mode, or storage I/O slow path so every line targets actual friction.',
+  },
+  {
+    index: '02',
+    word: 'architect',
+    summary: 'Model the rules and boundaries cleanly.',
+    detail:
+      'Define the data model, evaluation criteria, or Feistel permutation contract upfront so complexity stays contained.',
+  },
+  {
+    index: '03',
+    word: 'ground',
+    summary: 'Anchor AI and decisions in verified sources.',
+    detail:
+      'For RAG systems like CLARA, curate authoritative civil registry references to keep answers accurate and auditable.',
+  },
+  {
+    index: '04',
+    word: 'build',
+    summary: 'Ship focused interfaces and modular logic.',
+    detail:
+      'Move fast with React, TypeScript, Python, and AI-augmented engineering—keeping components crisp and maintainable.',
+  },
+  {
+    index: '05',
+    word: 'benchmark',
+    summary: 'Measure throughput, locality, and edge cases.',
+    detail:
+      'Automate block-size sweeps in auto-fio and test sequential access behavior instead of trusting assumptions.',
+  },
+  {
+    index: '06',
+    word: 'ship',
+    summary: 'Package, document, and iterate in the open.',
+    detail:
+      'Publish clean releases to PyPI, push working builds for campus stakeholders, and refine from real usage.',
   },
 ];
 
@@ -301,5 +485,198 @@ export const CERTIFICATES_ACHIEVEMENTS: AchievementItem[] = [
     type: 'Achievement',
     details:
       'Publishing and actively maintaining original Python libraries for automated storage benchmarking and textual data loading optimization.',
+  },
+];
+
+export const CAPABILITIES: CapabilityItem[] = [
+  {
+    index: '01',
+    title: 'full-stack web portals',
+    summary: 'Structured operational software for real-world teams.',
+    detail:
+      'Designing and shipping responsive web applications that replace manual spreadsheets with clear evaluation engines, tracking workflows, and clean administrative interfaces—modeled on mahogany-syc for MMH at VSU.',
+    pills: ['TypeScript', 'React', 'HTML / CSS', 'Full-Stack Web', 'Vite', 'Evaluation Systems'],
+  },
+  {
+    index: '02',
+    title: 'AI & RAG assistants',
+    summary: 'Grounded conversational systems built for accuracy.',
+    detail:
+      'Pairing LLMs with curated Retrieval-Augmented Generation pipelines so answers stay tethered to real documents and processes—just like CLARA during the AI4Gov internship.',
+    pills: ['RAG Systems', 'AI-Augmented Dev', 'LLM Chatbots', 'Civic Tech', 'Python'],
+  },
+  {
+    index: '03',
+    title: 'Python & systems tooling',
+    summary: 'Open-source packages engineered close to hardware.',
+    detail:
+      'Creating installable Python libraries and desktop GUIs for storage benchmarking (auto-fio wrapping fio) and cache-friendly shuffled textual data loading (cfm64 Feistel permutation).',
+    pills: ['Python', 'PyPI Packaging', 'fio / Storage I/O', 'Feistel Permutation', 'GUI Development'],
+  },
+  {
+    index: '04',
+    title: 'experience & credentials',
+    summary: 'B.S. Computer Science · MMH · AI4Gov · PyPI.',
+    detail:
+      'Currently pursuing a B.S. in Computer Science at Visayas State University (2023 — Present) while building production campus software, civic AI tools, and open-source Python packages.',
+    pills: ['Visayas State University', 'B.S. Computer Science', 'Git & GitHub', 'Baybay City, Leyte'],
+    ledger: EXPERIENCE,
+  },
+];
+
+export const FINDER_QUESTIONS: FinderQuestion[] = [
+  {
+    id: 'building',
+    index: '01',
+    question: 'What are you building?',
+    options: ['Web portal / app', 'AI / RAG chatbot', 'Python / CLI tool', 'Data pipeline'],
+  },
+  {
+    id: 'stage',
+    index: '02',
+    question: 'Current stage',
+    options: ['Just an idea', 'Prototype / MVP', 'Needs refactor', 'Ready to scale'],
+  },
+  {
+    id: 'bottleneck',
+    index: '03',
+    question: 'Biggest bottleneck',
+    options: ['Manual workflows', 'Hallucinating AI', 'Slow I/O / data', 'Unclear architecture'],
+  },
+  {
+    id: 'timeline',
+    index: '04',
+    question: 'Timeline',
+    options: ['ASAP (2–4 wks)', 'This quarter', 'Ongoing collab', 'Flexible'],
+  },
+];
+
+export const DEFAULT_BUILD_ANSWERS: BuildAnswers = {
+  building: 'Web portal / app',
+  stage: 'Prototype / MVP',
+  bottleneck: 'Manual workflows',
+  timeline: 'This quarter',
+};
+
+export function resolveBuildPlan(answers: BuildAnswers): BuildPlan {
+  let title = 'Full-Stack Portal Architecture';
+  let subtitle =
+    'Replace spreadsheet friction with structured rules, clean role workflows, and an auditable data model.';
+  let components: [string, string, string] = [
+    'Modular evaluation & workflow logic',
+    'Responsive resident & admin interface',
+    'Clean reporting & record persistence',
+  ];
+  let recommendedService = '01 Full-Stack Web Portals';
+
+  if (answers.building === 'AI / RAG chatbot' || answers.bottleneck === 'Hallucinating AI') {
+    title = 'Grounded RAG Assistant';
+    subtitle =
+      'Anchor LLM answers in curated reference documents so users get accurate, step-by-step guidance.';
+    components = [
+      'Curated document ingestion & retrieval layer',
+      'Prompting & grounding guardrails for accuracy',
+      'Clear conversational UI focused on task completion',
+    ];
+    recommendedService = '02 AI & RAG Assistants';
+  } else if (
+    answers.building === 'Python / CLI tool' ||
+    answers.building === 'Data pipeline' ||
+    answers.bottleneck === 'Slow I/O / data'
+  ) {
+    title = 'Systems & Python Package';
+    subtitle =
+      'Build a focused Python library or GUI wrapper that respects hardware locality and removes repetitive CLI work.';
+    components = [
+      'Core Python engine with minimal overhead',
+      'Benchmarking or block-sequential access validation',
+      'PyPI-ready packaging & clean documentation',
+    ];
+    recommendedService = '03 Python & Systems Tooling';
+  }
+
+  const subject = encodeURIComponent(`Project brief: ${title}`);
+  const body = encodeURIComponent(
+    `Hi Anthony,\n\nI used the Scope a Build tool on AC. Studio:\n- Building: ${answers.building}\n- Stage: ${answers.stage}\n- Bottleneck: ${answers.bottleneck}\n- Timeline: ${answers.timeline}\n- Recommended build: ${title} (${recommendedService})\n\nLet's talk!\n`
+  );
+
+  return {
+    title,
+    subtitle,
+    components,
+    recommendedService,
+    mailtoHref: `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`,
+  };
+}
+
+export const PROOF_STATS: ProofStat[] = [
+  {
+    value: '4',
+    accent: '+',
+    label: 'shipped & active systems',
+    note: 'Spanning campus web portals, civic RAG AI, and PyPI libraries.',
+  },
+  {
+    value: '2',
+    accent: '',
+    label: 'PyPI Python libraries',
+    note: 'Original open-source tools: auto-fio and cfm64.',
+  },
+  {
+    value: '3',
+    accent: '+',
+    label: 'years building software',
+    note: 'B.S. Computer Science at Visayas State University.',
+  },
+];
+
+export const RECEIPT_CARDS: ReceiptCard[] = [
+  {
+    id: 'rec-ai4gov',
+    tag: 'INTERNSHIP · 2026',
+    title: 'AI4Gov — CLARA Civic AI',
+    issuer: 'AI4Gov',
+    year: 'Jun — Jul 2026',
+    rotation: '-3deg',
+    summary: 'Built a RAG chatbot helping communities navigate Birth, Marriage, and Death Certificates.',
+    highlight: 'AI-Augmented Development',
+    details:
+      'During the AI4Gov internship, developed CLARA (Civil Legal And Registry Assistant) using Retrieval-Augmented Generation so community members receive grounded, accessible guidance for civil registry document processing.',
+  },
+  {
+    id: 'rec-mmh',
+    tag: 'CAMPUS SYSTEM · 2026',
+    title: 'MMH · VSU Portal',
+    issuer: 'Visayas State University',
+    year: 'Aug 2026 — Present',
+    rotation: '2deg',
+    summary: 'Developing mahogany-syc with an occupant retention Evaluation System, payments, and attendance.',
+    highlight: 'Student Assistant',
+    details:
+      'Ongoing full-stack dormitory management portal built for MMH at Visayas State University. Unifies a complex occupant retention Evaluation System alongside payment, attendance, and violation tracking workflows.',
+  },
+  {
+    id: 'rec-autofio',
+    tag: 'OPEN SOURCE · PYPI',
+    title: 'auto-fio Library',
+    issuer: 'Python Package Index',
+    year: '2025 — Present',
+    rotation: '-2deg',
+    summary: 'GUI-wrapped fio automation discovering optimal block sizes for external storage devices.',
+    highlight: 'Storage Benchmarking',
+    details:
+      'Published and actively maintained on PyPI. Eliminates repetitive fio CLI sweeps by giving users a desktop GUI to automate block-size benchmarks and rank throughput results.',
+  },
+  {
+    id: 'rec-cfm64',
+    tag: 'OPEN SOURCE · PYPI',
+    title: 'cfm64 Library',
+    issuer: 'Python Package Index',
+    year: '2025 — Present',
+    rotation: '3deg',
+    summary: 'Celeres-Feistel Mix64 index permutation with Block Sequential Access for textual data loading.',
+    highlight: 'Cryptography · I/O',
+    details:
+      'Original Python package on PyPI implementing a 64-bit Feistel-network mixer paired with Block Sequential Access to deliver deterministic, cache-friendly shuffled textual data loading without huge index arrays.',
   },
 ];
