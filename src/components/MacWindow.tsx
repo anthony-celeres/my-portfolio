@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft } from 'lucide-react';
 import type { AppId } from '../data/portfolio';
 
@@ -70,11 +70,23 @@ export function MacWindow({
 
   const [mobileSheetTop, setMobileSheetTop] = useState<number>(() => getDefaultMobileTop());
   const [sheetDragging, setSheetDragging] = useState(false);
-  const sheetDragRef = useRef<{ startY: number; origTop: number } | null>(null);
+  const sheetDragRef = useRef<{ startY: number; origTop: number; currentTop: number } | null>(null);
+
+  useEffect(() => {
+    if (window.innerWidth > 820) return;
+    const raf = requestAnimationFrame(() => {
+      setMobileSheetTop(getDefaultMobileTop());
+    });
+    return () => cancelAnimationFrame(raf);
+  }, []);
 
   const handleSheetPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (window.innerWidth > 820) return;
-    sheetDragRef.current = { startY: e.clientY, origTop: mobileSheetTop };
+    sheetDragRef.current = {
+      startY: e.clientY,
+      origTop: mobileSheetTop,
+      currentTop: mobileSheetTop,
+    };
     setSheetDragging(true);
     e.currentTarget.setPointerCapture(e.pointerId);
   };
@@ -83,15 +95,25 @@ export function MacWindow({
     const sd = sheetDragRef.current;
     if (!sd) return;
     const dy = e.clientY - sd.startY;
-    const defaultTop = getDefaultMobileTop();
-    setMobileSheetTop(Math.max(10, Math.min(defaultTop, sd.origTop + dy)));
+    const maxTop = Math.max(200, window.innerHeight - 60);
+    const nextTop = Math.max(10, Math.min(maxTop, sd.origTop + dy));
+    sd.currentTop = nextTop;
+    setMobileSheetTop(nextTop);
   };
 
   const handleSheetPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!sheetDragRef.current) return;
+    const sd = sheetDragRef.current;
+    if (!sd) return;
     sheetDragRef.current = null;
     setSheetDragging(false);
     e.currentTarget.releasePointerCapture?.(e.pointerId);
+
+    const defaultTop = getDefaultMobileTop();
+    if (sd.currentTop > defaultTop + 110 || sd.currentTop > window.innerHeight * 0.64) {
+      onClose(id);
+    } else if (sd.currentTop > defaultTop) {
+      setMobileSheetTop(defaultTop);
+    }
   };
 
   const handleTitlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {

@@ -75,7 +75,6 @@ const MOBILE_APP_TITLES: Record<AppId, string> = {
 function createInitialWindows(): Record<AppId, WindowState> {
   const vw = typeof window !== 'undefined' ? window.innerWidth : 1440;
   const vh = typeof window !== 'undefined' ? window.innerHeight : 900;
-  const isMobile = vw <= 820;
 
   // Keep windows cleanly inside the space between the left Photos widget (266px)
   // and the right-edge project app icons (118px)
@@ -110,7 +109,7 @@ function createInitialWindows(): Record<AppId, WindowState> {
       ...fit(780, 510, 26, 18),
     },
     about: {
-      open: !isMobile,
+      open: true,
       minimized: false,
       maximized: false,
       zIndex: 20,
