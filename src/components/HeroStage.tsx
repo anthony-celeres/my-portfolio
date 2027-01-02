@@ -40,6 +40,20 @@ export function HeroStage() {
     }
   };
 
+  const handleSceneClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (window.innerWidth > 900) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const rx = (e.clientX - rect.left) / rect.width;
+
+    if (rx < 0.31) {
+      setFocusedModel('back');
+    } else if (rx < 0.65) {
+      setFocusedModel('middle');
+    } else {
+      setFocusedModel('front');
+    }
+  };
+
   return (
     <section
       id="ac-top"
@@ -47,6 +61,7 @@ export function HeroStage() {
       data-nav-tone="light"
       onMouseMove={handleMove}
       onMouseLeave={(e) => {
+        if (window.innerWidth <= 900) return;
         delete e.currentTarget.dataset.clickable;
         setFocusedModel('middle');
       }}
@@ -55,6 +70,7 @@ export function HeroStage() {
       <div
         className="ac-hero__scene"
         data-focus={focusedModel}
+        onClick={handleSceneClick}
         aria-hidden="true"
       >
         {/* Layer 1: Background full-body standing figure + grounded shoe shadow */}
